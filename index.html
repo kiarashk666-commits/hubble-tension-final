@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070a13" />
+  <meta name="description" content="An interactive PCS181 project exploring the Hubble Tension." />
+  <title>The Hubble Tension — PCS181</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="The Hubble Tension, back to top">
+      <span class="brand-symbol"><span></span><span></span><span></span></span>
+      <span class="brand-name">PCS181 <i>/</i> COSMOLOGY</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#overview" data-nav="overview"><small>01</small>Overview</a>
+      <a href="#methods" data-nav="methods"><small>02</small>Methods</a>
+      <a href="#simulator" data-nav="simulator"><small>03</small>Simulator</a>
+      <a href="#hypotheses" data-nav="hypotheses"><small>04</small>Hypotheses</a>
+      <a href="#evidence" data-nav="evidence"><small>05</small>Evidence</a>
+      <a href="#sources" data-nav="sources"><small>06</small>Sources</a>
+    </nav>
+
+    <button class="guide-toggle" id="guideToggle" type="button" aria-pressed="false">
+      <span class="guide-dot"></span>
+      <span>GUIDED MODE</span>
+    </button>
+    <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-orbit orbit-a" aria-hidden="true"></div>
+      <div class="hero-orbit orbit-b" aria-hidden="true"></div>
+      <div class="hero-core" aria-hidden="true"><div class="core-glow"></div></div>
+
+      <div class="hero-content">
+        <div class="eyebrow"><span class="eyebrow-line"></span> INTERACTIVE RESEARCH EXPERIENCE <span class="eyebrow-code">PCS181 / 2026</span></div>
+        <h1 id="heroTitle">THE HUBBLE<br><em>TENSION</em></h1>
+        <div class="hero-lower">
+          <div class="hero-copy-slot content-slot" data-content-slot="hero.introduction">
+            <span class="slot-label">YOUR INTRODUCTION</span>
+            <div class="slot-copy"><p>Our universe has been expanding ever since the Big Bang, but there is disagreement over the rate of the expansion at the present time. Two of the best methods to measure the rate of expansion provide very different results. This contradiction is known as the Hubble Tension and creates a lot of questions regarding possible incompleteness of our knowledge about the universe.</p></div>
+          </div>
+          <a class="primary-link" href="#overview">
+            <span>ENTER THE EXPERIENCE</span>
+            <span class="link-arrow">↘</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-bottomline">
+        <span>ASTROPHYSICS <b>•</b> COSMOLOGY</span>
+        <span>SCROLL TO EXPLORE <span class="scroll-mark">↓</span></span>
+        <span>H₀ <b>—</b> KM/S/MPC</span>
+      </div>
+    </section>
+
+    <section class="section overview-section" id="overview" data-presentation-section aria-labelledby="overviewTitle">
+      <div class="section-heading">
+        <div class="section-index">01 <span>/ 06</span></div>
+        <div>
+          <p class="eyebrow">THE MEASUREMENT LANDSCAPE</p>
+          <h2 id="overviewTitle">Two measurements.<br><em>One universe.</em></h2>
+        </div>
+      </div>
+
+      <div class="section-intro content-slot" data-content-slot="overview.explanation">
+        <span class="slot-label">YOUR EXPLANATION</span>
+        <div class="slot-copy"><p>The Hubble constant (H₀) is defined as the current expansion rate of the universe and has units of km/s/Mpc (kilometres per second per megaparsec). Hubble&#x27;s law states that the velocity of recession of a distant galaxy is approximately proportional to its distance from the observer.</p><p>The SH0ES study team estimated a H₀ value of 73.04 ± 1.04 km/s/Mpc using studies of observations in the local universe in 2022. On the contrary, the Planck team found a H₀ of 67.4 ± 0.5 km/s/Mpc by using the observations of cosmic microwave background and the standard cosmological model.</p><p>The difference between the two estimates amounts to about 5.64 km/s/Mpc, which is approximately 8.4% discrepancy in comparison to the Planck&#x27;s value. Considering the uncertainties provided by the researchers, the disagreement is about 5 standard deviations.</p><p>The discrepancy indicates the possibility of unaccounted measurement errors, or that the standard cosmological model may not be complete or correct.</p><p>(Riess et al., 2022; Planck Collaboration, 2020)</p></div>
+      </div>
+
+      <div class="measurement-board">
+        <div class="measurement-card local-card">
+          <div class="measurement-topline"><span class="signal-dot local-dot"></span><span>LOCAL UNIVERSE</span><span class="measurement-tag">DISTANCE LADDER</span></div>
+          <div class="measurement-value"><strong>70–76</strong><small>km/s/Mpc</small></div>
+          <div class="range-track"><span class="range-fill local-fill"></span><i class="range-marker local-range-marker"></i></div>
+          <div class="measurement-foot"><span>LOWER BOUND <b>70</b></span><span>UPPER BOUND <b>76</b></span></div>
+        </div>
+
+        <div class="measurement-divider"><span>VS</span></div>
+
+        <div class="measurement-card cmb-card">
+          <div class="measurement-topline"><span class="signal-dot cmb-dot"></span><span>EARLY UNIVERSE</span><span class="measurement-tag">CMB INFERENCE</span></div>
+          <div class="measurement-value"><strong>67–68</strong><small>km/s/Mpc</small></div>
+          <div class="range-track"><span class="range-fill cmb-fill"></span><i class="range-marker cmb-range-marker"></i></div>
+          <div class="measurement-foot"><span>LOWER BOUND <b>67</b></span><span>UPPER BOUND <b>68</b></span></div>
+        </div>
+      </div>
+
+      <div class="overview-visual">
+        <div class="visual-caption"><span>MEASUREMENT RANGE COMPARISON</span><span class="mono">H₀ / KM·S⁻¹·MPC⁻¹</span></div>
+        <div class="range-axis">
+          <div class="axis-labels"><span>65</span><span>67</span><span>69</span><span>71</span><span>73</span><span>75</span><span>77</span></div>
+          <div class="axis-line"></div>
+          <div class="axis-range cmb-axis-range"><span>CMB</span></div>
+          <div class="axis-range local-axis-range"><span>LOCAL</span></div>
+        </div>
+        <div class="visual-note">REFERENCE RANGES FROM THE PROJECT PLAN</div>
+      </div>
+
+      <details class="speaker-notes">
+        <summary><span>＋</span> PRESENTATION NOTES</summary>
+        <div class="content-slot note-slot" data-content-slot="notes.overview"><div class="slot-copy"><p>Introduce the two conflicting measurements and emphasize that both methods estimate the present expansion rate of the same universe. Explain why the difference is significant when the reported measurement uncertainties are considered.</p></div></div>
+      </details>
+    </section>
+
+    <section class="section methods-section" id="methods" data-presentation-section aria-labelledby="methodsTitle">
+      <div class="section-heading">
+        <div class="section-index">02 <span>/ 06</span></div>
+        <div>
+          <p class="eyebrow">OBSERVATIONAL PATHWAYS</p>
+          <h2 id="methodsTitle">How we measure<br><em>the universe.</em></h2>
+        </div>
+      </div>
+
+      <div class="section-intro content-slot" data-content-slot="methods.introduction">
+        <span class="slot-label">YOUR EXPLANATION</span>
+        <div class="slot-copy"><p>Astronomers cannot directly observe cosmic distances because it is impossible to use standard measuring techniques to calculate distances this great. They have to rely on certain types of astronomical objects whose physical properties are predictable, as well as models of how the universe evolves over time. Two separate methods that have been developed are the cosmic distance ladder and the cosmic background radiation; these two are completely different methods for figuring out the Hubble constant.</p></div>
+      </div>
+
+      <div class="method-tabs" role="tablist" aria-label="Measurement methods">
+        <button class="method-tab active" id="tab-cepheid" type="button" role="tab" aria-selected="true" aria-controls="panel-cepheid" data-method="cepheid"><span>01</span> CEPHEID VARIABLES</button>
+        <button class="method-tab" id="tab-supernova" type="button" role="tab" aria-selected="false" aria-controls="panel-supernova" data-method="supernova"><span>02</span> TYPE Ia SUPERNOVAE</button>
+        <button class="method-tab" id="tab-cmb" type="button" role="tab" aria-selected="false" aria-controls="panel-cmb" data-method="cmb"><span>03</span> COSMIC MICROWAVE BACKGROUND</button>
+      </div>
+
+      <div class="method-panel active" id="panel-cepheid" role="tabpanel" aria-labelledby="tab-cepheid">
+        <div class="method-art cepheid-art">
+          <div class="art-topline"><span>VARIABLE STAR / LIGHT CURVE</span><span class="live-indicator"><i></i> LIVE MODEL</span></div>
+          <div class="star-stage">
+            <div class="star-halo"></div><div class="cepheid-star" id="cepheidStar"></div>
+            <div class="star-orbit-line"></div>
+          </div>
+          <div class="lightcurve-wrap">
+            <div class="chart-label">RELATIVE BRIGHTNESS</div>
+            <canvas id="lightCurve" width="720" height="180" aria-label="Illustrative Cepheid brightness versus time graph"></canvas>
+            <div class="chart-axis-labels"><span>TIME →</span><span>ILLUSTRATIVE CYCLE</span></div>
+          </div>
+          <div class="demo-controls">
+            <button class="small-control" id="lightCurveToggle" type="button">PAUSE CYCLE</button>
+            <label class="mini-slider">PHASE <input id="phaseSlider" type="range" min="0" max="100" value="22"><output id="phaseOutput">22%</output></label>
+          </div>
+        </div>
+        <div class="method-copy">
+          <p class="eyebrow">MEASUREMENT 01</p>
+          <h3>Cepheid<br><em>variable stars</em></h3>
+          <div class="content-slot method-text-slot" data-content-slot="methods.cepheid"><span class="slot-label">YOUR EXPLANATION</span><div class="slot-copy"><p>Cepheid variables are stars that regularly expand and shrink in a pattern such that their brightness varies over periodic cycles.</p><p>The period-luminosity relationship indicates a connection between the duration of a Cepheid variable&#x27;s pulsation and its actual luminosity. In general, a longer pulsation cycle means that the star has a higher luminosity.</p><p>Astronomers are able to determine the distance to a star by taking into account its apparent brightness and comparing it to its luminosity. These distance measurements are an essential part of the cosmic distance scale that allow us to use other astronomical objects to determine more accurate distances to other astronomical objects, including Type Ia supernovae.</p><p>However, inaccuracies in these measurements can be caused by numerous factors such as interstellar extinction, crowded fields and uncertainties in the calibration.</p><p>(Riess et al., 2022)</p></div></div>
+        </div>
+      </div>
+
+      <div class="method-panel" id="panel-supernova" role="tabpanel" aria-labelledby="tab-supernova" hidden>
+        <div class="method-art supernova-art">
+          <div class="art-topline"><span>STELLAR EVENT / TYPE Ia</span><span class="live-indicator"><i></i> INTERACTIVE MODEL</span></div>
+          <div class="explosion-stage" id="explosionStage">
+            <div class="explosion-ring ring-one"></div><div class="explosion-ring ring-two"></div>
+            <div class="explosion-core"></div>
+            <div class="explosion-particle p1"></div><div class="explosion-particle p2"></div><div class="explosion-particle p3"></div><div class="explosion-particle p4"></div><div class="explosion-particle p5"></div><div class="explosion-particle p6"></div>
+          </div>
+          <div class="explosion-footer"><span>SCHEMATIC STELLAR VISUALIZATION</span><button class="small-control" id="replayExplosion" type="button">↻ REPLAY EVENT</button></div>
+        </div>
+        <div class="method-copy">
+          <p class="eyebrow">MEASUREMENT 02</p>
+          <h3>Type Ia<br><em>supernovae</em></h3>
+          <div class="content-slot method-text-slot" data-content-slot="methods.supernova"><span class="slot-label">YOUR EXPLANATION</span><div class="slot-copy"><p>Type Ia supernovae are the luminous stellar explosions involving white dwarf stars. Their brightness can be calibrated through the shape of their light curves.</p><p>Astronomers can use the distance estimates made using Cepheid variables in nearby galaxies to calibrate Type Ia supernovae.</p><p>Type Ia supernovae are much more luminous than individual Cepheid variables and can be studied over larger distances. Astronomers can then estimate how fast the universe is expanding by comparing these luminosities with the redshift measurements.</p><p>This is another very important method used within the framework of the cosmic distance ladder.</p><p>(Riess et al., 2022; Brout et al., 2022)</p></div></div>
+        </div>
+      </div>
+
+      <div class="method-panel" id="panel-cmb" role="tabpanel" aria-labelledby="tab-cmb" hidden>
+        <div class="method-art cmb-art">
+          <div class="art-topline"><span>ALL-SKY MAP / CMB</span><span class="live-indicator"><i></i> SCHEMATIC MAP</span></div>
+          <div class="cmb-map-wrap"><canvas id="cmbMap" width="900" height="430" aria-label="Illustrative cosmic microwave background map"></canvas><div class="map-crosshair"></div></div>
+          <div class="cmb-controls">
+            <label class="mini-slider">CONTRAST <input id="cmbContrast" type="range" min="35" max="150" value="100"><output id="contrastOutput">100%</output></label>
+            <span class="map-disclaimer">ILLUSTRATIVE PATTERN — NOT OBSERVATIONAL DATA</span>
+          </div>
+        </div>
+        <div class="method-copy">
+          <p class="eyebrow">MEASUREMENT 03</p>
+          <h3>Cosmic microwave<br><em>background</em></h3>
+          <div class="content-slot method-text-slot" data-content-slot="methods.cmb"><span class="slot-label">YOUR EXPLANATION</span><div class="slot-copy"><p>The cosmic microwave background (CMB) is electromagnetic radiation remaining from the early universe. It originated approximately 380,000 years after the Big Bang, when the universe cooled sufficiently for neutral atoms to form and photons to travel freely through space.</p><p>Small temperature fluctuations within this radiation contain information about the composition, density and physical conditions of the early universe.</p><p>Scientists analyze these fluctuations using the standard Lambda Cold Dark Matter (ΛCDM) cosmological model to infer how the universe has evolved and determine its present expansion rate.</p><p>Using this approach, the Planck Collaboration obtained a Hubble constant of approximately 67.4 km/s/Mpc, substantially lower than the value obtained through the Cepheid-calibrated distance ladder.</p><p>Unlike the distance ladder, this determination depends on assumptions about the physical evolution of the universe.</p><p>(Planck Collaboration, 2020)</p></div></div>
+        </div>
+      </div>
+
+      <details class="speaker-notes">
+        <summary><span>＋</span> PRESENTATION NOTES</summary>
+        <div class="content-slot note-slot" data-content-slot="notes.methods"><div class="slot-copy"><p>Demonstrate the Cepheid brightness cycle, replay the supernova animation and display the illustrative cosmic microwave background map. Explain how each observation contributes to determining astronomical distances or cosmological parameters.</p></div></div>
+      </details>
+    </section>
+
+    <section class="section simulator-section" id="simulator" data-presentation-section aria-labelledby="simulatorTitle">
+      <div class="section-heading">
+        <div class="section-index">03 <span>/ 06</span></div>
+        <div>
+          <p class="eyebrow">INTERACTIVE EXPERIMENT</p>
+          <h2 id="simulatorTitle">The Hubble Tension<br><em>simulator.</em></h2>
+        </div>
+      </div>
+
+      <div class="simulator-intro">
+        <p>ADJUST THE MEASUREMENTS</p>
+        <span>LIVE NUMERICAL MODEL <i></i></span>
+      </div>
+
+      <div class="simulator-shell">
+        <div class="sim-controls">
+          <div class="control-block">
+            <div class="control-heading"><label for="localSlider"><span class="signal-dot local-dot"></span> LOCAL UNIVERSE</label><output id="localOutput" for="localSlider">73.0</output></div>
+            <input id="localSlider" class="range-input local-input" type="range" min="70" max="76" step="0.1" value="73">
+            <div class="slider-limits"><span>70.0</span><span>76.0 km/s/Mpc</span></div>
+          </div>
+          <div class="control-block">
+            <div class="control-heading"><label for="cmbSlider"><span class="signal-dot cmb-dot"></span> CMB INFERENCE</label><output id="cmbOutput" for="cmbSlider">67.5</output></div>
+            <input id="cmbSlider" class="range-input cmb-input" type="range" min="67" max="68" step="0.1" value="67.5">
+            <div class="slider-limits"><span>67.0</span><span>68.0 km/s/Mpc</span></div>
+          </div>
+          <div class="gap-readout">
+            <div><span class="readout-label">CURRENT DISCREPANCY</span><strong id="gapOutput">5.5</strong><small>km/s/Mpc</small></div>
+            <div class="gap-status" id="gapStatus">BASELINE</div>
+          </div>
+        </div>
+
+        <div class="sim-graph-area">
+          <div class="graph-heading"><span>H₀ MEASUREMENT COMPARISON</span><span class="mono">LIVE GRAPH / RANGE 55–85</span></div>
+          <svg id="hubbleGraph" class="hubble-graph" viewBox="0 0 900 260" role="img" aria-label="Live comparison graph of local and CMB Hubble constant values">
+            <defs>
+              <linearGradient id="gapGradient" x1="0" x2="1"><stop offset="0%" stop-color="#58d8ff"/><stop offset="100%" stop-color="#b18cff"/></linearGradient>
+            </defs>
+            <g class="grid-lines">
+              <line x1="70" y1="35" x2="70" y2="200"/><line x1="190" y1="35" x2="190" y2="200"/>
+              <line x1="310" y1="35" x2="310" y2="200"/><line x1="430" y1="35" x2="430" y2="200"/>
+              <line x1="550" y1="35" x2="550" y2="200"/><line x1="670" y1="35" x2="670" y2="200"/>
+              <line x1="790" y1="35" x2="790" y2="200"/>
+            </g>
+            <rect id="localBand" class="graph-band local-band" x="430" y="62" width="144" height="36" rx="5"/>
+            <rect id="cmbBand" class="graph-band cmb-band" x="358" y="145" width="24" height="36" rx="5"/>
+            <line id="gapLine" class="gap-line" x1="370" y1="117" x2="610" y2="117"/>
+            <circle id="localMarker" class="graph-marker local-marker" cx="550" cy="80" r="10"/>
+            <circle id="cmbMarker" class="graph-marker cmb-marker" cx="370" cy="163" r="10"/>
+            <path id="adjustedMarker" class="adjusted-marker" d="M 550 111 L 561 122 L 550 133 L 539 122 Z" opacity="0"/>
+            <text id="localGraphLabel" class="graph-value local-label" x="550" y="53" text-anchor="middle">73.0</text>
+            <text id="cmbGraphLabel" class="graph-value cmb-label" x="370" y="207" text-anchor="middle">67.5</text>
+            <text id="adjustedGraphLabel" class="graph-value adjusted-label" x="550" y="145" text-anchor="middle" opacity="0">ADJUSTED</text>
+            <line class="axis-baseline" x1="70" y1="220" x2="790" y2="220"/>
+            <g class="axis-ticks">
+              <text x="70" y="244">55</text><text x="190" y="244">60</text><text x="310" y="244">65</text>
+              <text x="430" y="244">70</text><text x="550" y="244">75</text><text x="670" y="244">80</text><text x="790" y="244">85</text>
+            </g>
+          </svg>
+          <div class="graph-legend"><span><i class="legend-dot local-dot"></i> LOCAL MEASUREMENT</span><span><i class="legend-dot cmb-dot"></i> CMB MEASUREMENT</span><span><i class="legend-diamond"></i> HYPOTHETICAL ADJUSTMENT</span></div>
+        </div>
+      </div>
+
+      <div class="correction-lab">
+        <div class="correction-heading">
+          <div><p class="eyebrow">EXPERIMENTAL CONTROL</p><h3>What if one value <em>changed?</em></h3></div>
+          <span class="hypothetical-tag">HYPOTHETICAL ONLY</span>
+        </div>
+        <div class="correction-controls">
+          <label class="select-wrap">ADJUST THIS MEASUREMENT
+            <select id="correctionTarget">
+              <option value="local">Local universe</option>
+              <option value="cmb">CMB inference</option>
+            </select>
+          </label>
+          <div class="correction-slider-wrap">
+            <div class="control-heading"><label for="correctionSlider">APPLY ADJUSTMENT</label><output id="correctionOutput">0.0</output></div>
+            <input id="correctionSlider" class="range-input correction-input" type="range" min="-10" max="10" step="0.1" value="0">
+            <div class="slider-limits"><span>−10.0</span><span>+10.0 km/s/Mpc</span></div>
+          </div>
+          <button id="exactMatchButton" class="outline-button" type="button">MATCH OTHER VALUE <span>↗</span></button>
+        </div>
+
+        <div class="correction-results">
+          <div class="result-cell"><span>ORIGINAL VALUE</span><strong id="originalValue">73.0</strong></div>
+          <div class="result-arrow">→</div>
+          <div class="result-cell"><span>ADJUSTED VALUE</span><strong id="adjustedValue">73.0</strong></div>
+          <div class="result-cell"><span>ORIGINAL GAP</span><strong id="originalGap">5.5</strong></div>
+          <div class="result-cell"><span>NEW GAP</span><strong id="newGap">5.5</strong></div>
+        </div>
+        <p class="sim-disclaimer"><span>ⓘ</span> Educational numerical demonstration only. This simulator compares values and hypothetical adjustments; it is not a full cosmological simulation and does not model the physical mechanisms of any proposed explanation.</p>
+      </div>
+
+      <div class="sim-footer">
+        <span>MODEL CONTROLS / H₀</span>
+        <button class="reset-button" id="resetSimulator" type="button">↺ RESET SIMULATOR</button>
+      </div>
+
+      <details class="speaker-notes">
+        <summary><span>＋</span> PRESENTATION NOTES</summary>
+        <div class="content-slot note-slot" data-content-slot="notes.simulator"><div class="slot-copy"><p>Begin with the local measurement of 73.0 km/s/Mpc and the CMB measurement of 67.5 km/s/ Mpc. Demonstrate the resulting discrepancy of 5.5 km/s/Mpc.</p><p>Adjust both sliders to demonstrate how the discrepancy changes. Apply a hypothetical correction of −5.5 km/s/Mpc to the local measurement to demonstrate numerical agreement.</p><p>Emphasize that achieving numerical agreement does not establish a scientific solution. Researchers must identify a physical mechanism or measurement error capable of justifying such an adjustment.</p></div></div>
+      </details>
+    </section>
+
+    <section class="section hypotheses-section" id="hypotheses" data-presentation-section aria-labelledby="hypothesesTitle">
+      <div class="section-heading">
+        <div class="section-index">04 <span>/ 06</span></div>
+        <div>
+          <p class="eyebrow">PROPOSED EXPLANATIONS</p>
+          <h2 id="hypothesesTitle">Three possible<br><em>hypotheses.</em></h2>
+        </div>
+      </div>
+      <div class="section-intro content-slot" data-content-slot="hypotheses.introduction">
+        <span class="slot-label">YOUR INTRODUCTION</span><div class="slot-copy"><p>Many reasons have been suggested for the so-called Hubble Tension. A part of the researchers think that there may be an unknown systematical error, influencing on the measurements of astronomical data. Another group of scientists is sure that additional physical processes, acting during the universe formation, can also cause Hubble Tension.</p><p>The three possibilities explored in this project include an unknown systematical error, Dark Energy at an early period and new physics that contradicts the conventional cosmological model.</p></div>
+      </div>
+
+      <div class="hypothesis-layout">
+        <div class="hypothesis-list" role="tablist" aria-label="Proposed explanations">
+          <button class="hypothesis-tab active" type="button" role="tab" id="hyp-tab-1" aria-selected="true" aria-controls="hyp-panel-1" data-hypothesis="1"><span class="hyp-number">01</span><span class="hyp-title">Unrecognized<br>systematic errors</span><span class="hyp-arrow">↗</span></button>
+          <button class="hypothesis-tab" type="button" role="tab" id="hyp-tab-2" aria-selected="false" aria-controls="hyp-panel-2" data-hypothesis="2"><span class="hyp-number">02</span><span class="hyp-title">Early dark<br>energy</span><span class="hyp-arrow">↗</span></button>
+          <button class="hypothesis-tab" type="button" role="tab" id="hyp-tab-3" aria-selected="false" aria-controls="hyp-panel-3" data-hypothesis="3"><span class="hyp-number">03</span><span class="hyp-title">New physics<br>beyond ΛCDM</span><span class="hyp-arrow">↗</span></button>
+        </div>
+
+        <div class="hypothesis-content">
+          <article class="hypothesis-panel active" id="hyp-panel-1" role="tabpanel" aria-labelledby="hyp-tab-1">
+            <div class="hyp-panel-top"><span>HYPOTHESIS 01</span><span class="hyp-state">UNDER INVESTIGATION</span></div>
+            <h3>Unrecognized <em>systematic errors</em></h3>
+            <div class="hypothesis-fields">
+              <div class="content-slot" data-content-slot="hypothesis.systematic.proposal"><span class="slot-label">WHAT IT PROPOSES</span><div class="slot-copy"><p>The first hypothesis suggests that the Hubble Tension may result from unknown systematic errors arising in one or more types of astronomical measurement rather than a problem intrinsic to our understanding of cosmology.</p><p>Some of these potential errors include the incorrect calibration of Cepheid Variables, the influence of interstellar dust and crowding, and uncertainties in the calibration of Type Ia Supernovae.</p><p>Because the cosmic distance ladder depends upon multiple interlinked measurements, inaccuracy at one stage in the process has the potential to effect the result of the calculation.</p></div></div>
+              <div class="content-slot" data-content-slot="hypothesis.systematic.mechanism"><span class="slot-label">HOW IT COULD ADDRESS THE TENSION</span><div class="slot-copy"><p>If Cepheid variables look more brilliant than they really are as a result of light emitted by stars situated around them, then it is possible that the astronomers underestimate the actual distance of the Cepheid stars.</p><p>With the help of Hubble&#x27;s law, the Hubble constant is determined by comparing recession velocity with distance. In other words, underestimating the actual distance to a galaxy would lead to overestimating the rate of cosmic expansion.</p><p>It might, however, be possible to make significant progress towards resolving a systematic error in the value of the Hubble constant by taking into account corrections in the distance of the galaxy.</p></div></div>
+              <div class="content-slot" data-content-slot="hypothesis.systematic.evidence"><span class="slot-label">EVIDENCE / RESEARCH</span><div class="slot-copy"><p>Freedman et al. (2019) used a different distance indicator (i.e., tip of the red giant branch) to determine a value of H₀ equal to about 69.8 km/s/Mpc.</p><p>This value is located between those of SH0ES and Planck, and, therefore, may imply the effect of selection and calibration of a particular indicator on the measurement results.</p><p>The study confirms the necessity of independent methods for the investigation of possible systematic errors.</p></div></div>
+              <div class="content-slot" data-content-slot="hypothesis.systematic.limitations"><span class="slot-label">LIMITATIONS / COUNTERARGUMENTS</span><div class="slot-copy"><p>The James Webb Space Telescope (JWST) has provided observations that challenge one of the main reasons for the discrepancy between the values from Hubble&#x27;s observations.</p><p>Riess et al. conducted a study in 2024 in which they took data from Hubble and the James Webb Space Telescope (JWST) for their investigation of the Cepheids. This showed that it is extremely unlikely that a previous assumption about crowding would cause the Hubble Tension if this assumption was not properly accounted for in the calculations (Riess et al.).</p><p>Therefore, the Cepheid results derived by this method become more credible, although systematic issues cannot be ruled out altogether.</p><p>(Riess et al., 2024)</p></div></div>
+              <div class="content-slot" data-content-slot="hypothesis.systematic.status"><span class="slot-label">CURRENT STATUS</span><div class="slot-copy"><p>Systematic errors are still a scientifically possible explanation that need to be studied further. However, several explanations about the sources of systematic error have been refuted after examining the research done for this project.</p><p>In terms of explanation through measurement, a researcher would need to discover a systematic error big enough to explain the difference, but consistent with other findings.</p></div></div>
+            </div>
+          </article>
+          <article class="hypothesis-panel" id="hyp-panel-2" role="tabpanel" aria-labelledby="hyp-tab-2" hidden>
+            <div class="hyp-panel-top"><span>HYPOTHESIS 02</span><span class="hyp-state">UNDER INVESTIGATION</span></div>
+            <h3>Early <em>dark energy</em></h3>
+            <div class="hypothesis-fields">
+              <div class="content-slot" data-content-slot="hypothesis.early-dark-energy.proposal"><span class="slot-label">WHAT IT PROPOSES</span><div class="slot-copy"><p>Early Dark Energy refers to an extra kind of energy that would have had a non-trivial effect on the overall energy density of the universe prior to recombination.</p><p>In contrast to standard dark energy, which is related with the accelerated expansion of the late universe, Early Dark Energy is supposed to have had major consequences when it came to the early stages of universe history and to have progressively weakened over time.</p><p>Such a scenario is designed to resolve Hubble Tension through altering physical assumptions that have guided the interpretation of cosmic microwave background.</p><p>(Kamionkowski &amp; Riess, 2023)</p></div></div>
+              <div class="content-slot" data-content-slot="hypothesis.early-dark-energy.mechanism"><span class="slot-label">HOW IT COULD ADDRESS THE TENSION</span><div class="slot-copy"><p>Prior to the epoch of recombination, pressure waves moved through the hot plasma in the early universe. The furthest distance these waves would be able to travel during this epoch is associated with the physical scale known as the sound horizon.</p><p>The addition of an additional energy component would increase the early universe&#x27;s expansion rate, and hence reduce the size of the sound horizon.</p><p>This is of consequence since the sound horizon forms a reference scale for cosmological calculations and hence, a small sound horizon could lead to an increase in the present-day inferred Hubble constant from CMB observations.</p><p>This would bring the inferred value of the Hubble constant from CMB observations closer to that obtained via local measurements of the rate of expansion of the Universe.</p></div></div>
+              <div class="content-slot" data-content-slot="hypothesis.early-dark-energy.evidence"><span class="slot-label">EVIDENCE / RESEARCH</span><div class="slot-copy"><p>Kamionkowski and Riess (2023) looked at Early Dark Energy to address the Hubble Tension.</p><p>Kamionkowski and Riess (2023) considered the concept of Early Dark Energy as one possible way of resolving the Hubble Tension.</p><p>The importance of Early Dark Energy is the fact that it gives an opportunity for decreasing the discrepancy without needing any additional assumptions about the accuracy of distance measurements from nearby objects.</p><p>It is not enough to have the ability of reducing the discrepancy.</p></div></div>
+              <div class="content-slot" data-content-slot="hypothesis.early-dark-energy.limitations"><span class="slot-label">LIMITATIONS / COUNTERARGUMENTS</span><div class="slot-copy"><p>Hill et al. (2020) examined if Early Dark Energy would provide compatibility between diverse cosmological observations.</p><p>Although their findings show that Early Dark Energy can help reduce the Hubble tension, some models resulted in other issues regarding the formation and distribution of galaxy formation in the universe.</p><p>Any good cosmological theory should solve not only the Hubble constant issue, but it should also agree with observations such as galaxies and matter distribution.</p><p>Thus, solving one problem and creating new ones cannot be considered as being able to provide solutions to the issue.</p></div></div>
+              <div class="content-slot" data-content-slot="hypothesis.early-dark-energy.status"><span class="slot-label">CURRENT STATUS</span><div class="slot-copy"><p>Early Dark Energy (EDE) is an example of a theory that can address the Hubble tension due to changing the evolution of the universe during an early era.</p><p>However, this project does not prove this theory to be the solution. There need to be further observational findings and more successful theory models in order to replace or expand upon the standard cosmological model with assurance.</p></div></div>
+            </div>
+          </article>
+          <article class="hypothesis-panel" id="hyp-panel-3" role="tabpanel" aria-labelledby="hyp-tab-3" hidden>
+            <div class="hyp-panel-top"><span>HYPOTHESIS 03</span><span class="hyp-state">UNDER INVESTIGATION</span></div>
+            <h3>New physics beyond <em>ΛCDM</em></h3>
+            <div class="hypothesis-fields">
+              <div class="content-slot" data-content-slot="hypothesis.new-physics.proposal"><span class="slot-label">WHAT IT PROPOSES</span><div class="slot-copy"><p>The third hypothesis suggests that Hubble Tension may highlight a flaw or inconsistency in the standard cosmological model, that is, Lambda Cold Dark Matter (ΛCDM). In particular, the ΛCDM model describes the evolutionary history of the universe, using general relativity, the normal matter, cold dark matter, radiation and the cosmological constant that represents dark energy.</p><p>Although this cosmological model does explain many observations, Hubble Tension suggests that additional particles or processes might have to be taken into account for a better understanding of the universe as a whole.</p></div></div>
+              <div class="content-slot" data-content-slot="hypothesis.new-physics.mechanism"><span class="slot-label">HOW IT COULD ADDRESS THE TENSION</span><div class="slot-copy"><p>Several theoretical models may have an impact on the universe&#x27;s history of expansion.</p><p>Extra relativistic particles might enhance the universe&#x27;s energy density at an early stage. Likewise, interactions in relation to neutrinos might change the formation of density fluctuations.</p><p>Furthermore, alternative gravity theories could change the relationship between the matter, energy, and the expansion of the space.</p><p>In conclusion, the aforementioned modifications may influence cosmological models used to evaluate the Hubble constant in a way that aligns with local measurements.</p></div></div>
+              <div class="content-slot" data-content-slot="hypothesis.new-physics.evidence"><span class="slot-label">EVIDENCE / RESEARCH</span><div class="slot-copy"><p>In 2021, Di Valentino et al. examined a large number of theoretical solutions to the Hubble Tension that included the possibility of new relativistic particles, modified gravity theories, interactions between neutrinos and alternative dark energy theories. Their paper makes it clear that the tension is not necessarily to be explained solely on the basis of one possible theory of new physics. In fact, since there is an Hubble Tension even if using different observational techniques, there may be a reason to investigate whether something is missing from the standard ΛCDM.</p></div></div>
+              <div class="content-slot" data-content-slot="hypothesis.new-physics.limitations"><span class="slot-label">LIMITATIONS / COUNTERARGUMENTS</span><div class="slot-copy"><p>The only limitation of novel theories is that, to date, there exists no sufficient evidence supporting them.</p><p>The ΛCDM model is capable of explaining a large number of observations including the CMB and the large-scale structure of the universe.</p><p>All such models should explain these phenomena while explaining the Hubble tension at the same time.</p><p>Introducing extra parameters can improve agreement with a specific measurement without providing better explanation for other observations in general.</p></div></div>
+              <div class="content-slot" data-content-slot="hypothesis.new-physics.status"><span class="slot-label">CURRENT STATUS</span><div class="slot-copy"><p>New physics still remains a very important field to research given that the Hubble Tension may uncover new properties of the universe.</p><p>None of the alternatives reviewed in this study has been proven to be the true answer to the riddle.</p><p>More observations and evidence need to be acquired in order to establish whether the inconsistency is an actual flaw in our standard cosmological theory or not.</p></div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <details class="speaker-notes">
+        <summary><span>＋</span> PRESENTATION NOTES</summary>
+        <div class="content-slot note-slot" data-content-slot="notes.hypotheses"><div class="slot-copy"><p>Compare each hypothesis according to its proposed mechanism, supporting evidence and scientific limitations. Emphasize the distinction between an explanation that is theoretically possible and one that has been observationally established.</p></div></div>
+      </details>
+    </section>
+
+    <section class="section evidence-section" id="evidence" data-presentation-section aria-labelledby="evidenceTitle">
+      <div class="section-heading">
+        <div class="section-index">05 <span>/ 06</span></div>
+        <div>
+          <p class="eyebrow">INDEPENDENT OBSERVATIONS</p>
+          <h2 id="evidenceTitle">Beyond the<br><em>two measurements.</em></h2>
+        </div>
+      </div>
+      <div class="section-intro content-slot" data-content-slot="evidence.introduction">
+        <span class="slot-label">YOUR INTRODUCTION</span><div class="slot-copy"><p>To determine if the Hubble Tension is due to measurement errors or due to our incomplete understanding of physics, we need observations that are independent of the same assumptions or calibration methods.</p><p>Scientists have therefore created other means of measuring the Hubble constant.</p></div>
+      </div>
+
+      <div class="evidence-grid">
+        <article class="evidence-card">
+          <div class="evidence-number">01 / DISTANCE INDICATOR</div>
+          <div class="evidence-visual trgb-visual"><div class="star-cluster"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>TRGB</span></div>
+          <h3>Tip of the Red<br>Giant Branch</h3>
+          <div class="content-slot evidence-copy" data-content-slot="evidence.trgb"><div class="slot-copy"><p>The tip of the red giant branch (TRGB) technique is based on the fact that a certain class of red giant stars has a reliable maximum luminosity before the onset of helium burning which is used for measuring cosmic distances. In 2019, Freedman and others determined the value of the Hubble constant, H₀, to be approximately 69.8 km/s/Mpc through this technique. Their result falls between the SH0ES and Planck values, underscoring the need to employ different distance indicators to assess possible inaccuracies in the cosmic distance ladder.</p><p>(Freedman et al., 2019)</p></div></div>
+        </article>
+        <article class="evidence-card">
+          <div class="evidence-number">02 / GRAVITATIONAL LENSING</div>
+          <div class="evidence-visual lens-visual"><div class="lens-ring"></div><div class="lens-center"></div><i class="lens-light l1"></i><i class="lens-light l2"></i><i class="lens-light l3"></i><i class="lens-light l4"></i></div>
+          <h3>Gravitationally<br>lensed quasars</h3>
+          <div class="content-slot evidence-copy" data-content-slot="evidence.lensed-quasars"><div class="slot-copy"><p>Gravitational lensing is a phenomenon where the gravitational pull of a heavy object warps and deflects light coming from a distant astronomical source.</p><p>In the case when more than one picture of a quasar is obtained, shifts in brightness from one point in time to another may take place because of differences in distance of the rays of light from this object to the observer through different paths.</p><p>Based on gravitational lens modeling, scientists can study the so-called time delays between different quasars.</p><p>According to the paper by Wong et al. (2020), the value of the Hubble parameter, or the rate of the expansion of the universe is approximately 73.3 km/s/Mpc.</p><p>The results by Wong et al. (2020) along with the findings from SH0ES give a 5.3 standard deviation discrepancy with Planck results.</p><p>This shows that high estimates of the Hubble constant are no longer exclusive to measurements with Cepheid stars.</p></div></div>
+        </article>
+        <article class="evidence-card">
+          <div class="evidence-number">03 / GRAVITATIONAL WAVES</div>
+          <div class="evidence-visual siren-visual"><div class="wave wave-one"></div><div class="wave wave-two"></div><div class="wave wave-three"></div><div class="wave-core"></div></div>
+          <h3>Standard<br>sirens</h3>
+          <div class="content-slot evidence-copy" data-content-slot="evidence.standard-sirens"><div class="slot-copy"><p>Standard sirens refer to astrophysical events like the collision of neutron stars and other phenomena, which result in the creation of gravitational waves.</p><p>It is possible to estimate the luminosity distance of events based on gravitational wave signals without using the cosmic distance ladder method.</p><p>The redshift of an event can also be calculated allowing scientists to determine the value of the Hubble constant.</p><p>Feeney et al (2019) studied the potential of gravitational wave observations to differentiate between several values of the Hubble constant measurement.</p><p>Eventually, standard sirens can become a powerful method of resolving the Hubble tension.</p></div></div>
+        </article>
+        <article class="evidence-card">
+          <div class="evidence-number">04 / SUPERNOVA DATASET</div>
+          <div class="evidence-visual pantheon-visual"><div class="data-orbit"></div><div class="data-orbit orbit-two"></div><div class="data-point"></div><span>+ DATA</span></div>
+          <h3>Pantheon+<br>supernovae</h3>
+          <div class="content-slot evidence-copy" data-content-slot="evidence.pantheon"><div class="slot-copy"><p>The Pantheon+ project uses a large sample of type Ia supernovae to study the evolution of the universe.</p><p>According to Brout et al. (2022), the work involved analyzing this data to refine the constraints on the cosmological parameters and study the compatibility of different types of observations.</p><p>A high-quality set of supernovae observations makes it possible to evaluate random uncertainties as well as observations at different distances, thus gaining knowledge regarding the cosmic expansion.</p><p>Combined with the independent distance scales, these observations can be instrumental in evaluating the Hubble constant and finding possible reasons for a discrepancy between early and late time observations.</p></div></div>
+        </article>
+      </div>
+
+      <details class="speaker-notes">
+        <summary><span>＋</span> PRESENTATION NOTES</summary>
+        <div class="content-slot note-slot" data-content-slot="notes.evidence"><div class="slot-copy"><p>Explain why independent measurement techniques are important. Discuss how red giant stars, gravitationally lensed quasars, gravitational waves and large supernova datasets can help investigate the origins of the discrepancy.</p></div></div>
+      </details>
+    </section>
+
+    <section class="section conclusion-section" id="conclusion" data-presentation-section aria-labelledby="conclusionTitle">
+      <div class="section-index">06 <span>/ 06</span></div>
+      <p class="eyebrow">THE OPEN QUESTION</p>
+      <h2 id="conclusionTitle">THE UNIVERSE<br>IS STILL <em>UNRESOLVED.</em></h2>
+      <div class="conclusion-copy content-slot" data-content-slot="conclusion.summary">
+        <span class="slot-label">YOUR CONCLUSION</span><div class="slot-copy"><p>The Hubble Tension is a major unresolved issue in contemporary cosmology. While astronomers are in agreement about the expansion of the universe, the discrepancy persists</p><p>because there are several different methods to estimate its actual expansion rate today, which are inconsistent with one another.</p><p>This project focused on testing and evaluating three potential explanations: unaccounted systematic errors, Early Dark Energy, and new theoretical physics beyond the ΛCDM cosmological model.</p><p>Although systematic errors are still worth pursuing, the observations made by the James Webb Space Telescope have undermined the claim that unaccounted Cepheid crowding leads to errors in measuring the expansion rate. Early Dark Energy can be considered as a physical theory explaining this difference; however, it requires addressing several obstacles associated with the results of other cosmological measurements and studies.</p><p>According to the literature that was examined, no single cause was identified to provide a full answer. In order to find the origin of discrepancy, we will have to conduct separate analyses using other distance indicators (e.g. gravitational lensing and gravitational waves).</p><p>Hubble Tension is interesting not just because of its number, but mainly due to fact of resolving it could either refine the already applied observational methods (in astrophysics and cosmology) or reveal the new principles of the laws that rule the universe.</p></div>
+      </div>
+      <div class="final-question">YOUR FINAL QUESTION / TAKEAWAY</div>
+      <div class="content-slot final-question-slot" data-content-slot="conclusion.final-question"><div class="slot-copy"><p>Is the Hubble Tension just a product of errors in our astronomical observations, or does it indicate that our fundamental laws of physics that describe the universe are incomplete?</p></div></div>
+      <a href="#sources" class="text-link">EXPLORE THE RESEARCH <span>↘</span></a>
+      <details class="speaker-notes">
+        <summary><span>＋</span> PRESENTATION NOTES</summary>
+        <div class="content-slot note-slot" data-content-slot="notes.conclusion"><div class="slot-copy"><p>Summarize the strengths and limitations of the three hypotheses. Emphasize that an acceptable solution must explain the Hubble Tension while remaining consistent with other astronomical observations. Finish by presenting the final question to the audience.</p></div></div>
+      </details>
+    </section>
+
+    <section class="section sources-section" id="sources" aria-labelledby="sourcesTitle">
+      <div class="section-heading">
+        <div class="section-index">REFERENCES</div>
+        <div>
+          <p class="eyebrow">ACADEMIC BIBLIOGRAPHY</p>
+          <h2 id="sourcesTitle">The research<br><em>behind the project.</em></h2>
+        </div>
+      </div>
+      <div class="sources-intro">PROJECT SOURCES / DOI LINKS</div>
+      <ol class="reference-list">
+        <li><span class="ref-number">01</span><div><strong>Riess et al. (2022)</strong><p>A comprehensive measurement of the local value of the Hubble constant with 1 km s⁻¹ Mpc⁻¹ uncertainty from the Hubble Space Telescope and the SH0ES Team.</p><a href="https://doi.org/10.3847/2041-8213/ac5c5b" target="_blank" rel="noopener noreferrer">10.3847/2041-8213/ac5c5b ↗</a></div></li>
+        <li><span class="ref-number">02</span><div><strong>Planck Collaboration (2020)</strong><p>Planck 2018 results. VI. Cosmological parameters.</p><a href="https://doi.org/10.1051/0004-6361/201833910" target="_blank" rel="noopener noreferrer">10.1051/0004-6361/201833910 ↗</a></div></li>
+        <li><span class="ref-number">03</span><div><strong>Freedman et al. (2019)</strong><p>The Carnegie-Chicago Hubble Program. VIII. An independent determination of the Hubble constant based on the tip of the red giant branch.</p><a href="https://doi.org/10.3847/1538-4357/ab2f73" target="_blank" rel="noopener noreferrer">10.3847/1538-4357/ab2f73 ↗</a></div></li>
+        <li><span class="ref-number">04</span><div><strong>Brout et al. (2022)</strong><p>The Pantheon+ analysis: Cosmological constraints.</p><a href="https://doi.org/10.3847/1538-4357/ac8e04" target="_blank" rel="noopener noreferrer">10.3847/1538-4357/ac8e04 ↗</a></div></li>
+        <li><span class="ref-number">05</span><div><strong>Riess et al. (2024)</strong><p>JWST observations reject unrecognized crowding of Cepheid photometry as an explanation for the Hubble tension at 8σ confidence.</p><a href="https://doi.org/10.3847/2041-8213/ad1ddd" target="_blank" rel="noopener noreferrer">10.3847/2041-8213/ad1ddd ↗</a></div></li>
+        <li><span class="ref-number">06</span><div><strong>Hill et al. (2020)</strong><p>Early dark energy does not restore cosmological concordance.</p><a href="https://doi.org/10.1103/PhysRevD.102.043507" target="_blank" rel="noopener noreferrer">10.1103/PhysRevD.102.043507 ↗</a></div></li>
+        <li><span class="ref-number">07</span><div><strong>Kamionkowski &amp; Riess (2023)</strong><p>The Hubble tension and early dark energy.</p><a href="https://doi.org/10.1146/annurev-nucl-111422-024107" target="_blank" rel="noopener noreferrer">10.1146/annurev-nucl-111422-024107 ↗</a></div></li>
+        <li><span class="ref-number">08</span><div><strong>Di Valentino et al. (2021)</strong><p>In the realm of the Hubble tension—a review of solutions.</p><a href="https://doi.org/10.1088/1361-6382/ac086d" target="_blank" rel="noopener noreferrer">10.1088/1361-6382/ac086d ↗</a></div></li>
+        <li><span class="ref-number">09</span><div><strong>Wong et al. (2020)</strong><p>H0LiCOW XIII. A 2.4 per cent measurement of H₀ from lensed quasars: 5.3σ tension between early- and late-Universe probes.</p><a href="https://doi.org/10.1093/mnras/stz3094" target="_blank" rel="noopener noreferrer">10.1093/mnras/stz3094 ↗</a></div></li>
+        <li><span class="ref-number">10</span><div><strong>Feeney et al. (2019)</strong><p>Prospects for resolving the Hubble constant tension with standard sirens.</p><a href="https://doi.org/10.1103/PhysRevLett.122.061105" target="_blank" rel="noopener noreferrer">10.1103/PhysRevLett.122.061105 ↗</a></div></li>
+      </ol>
+      <footer class="site-footer">
+        <a class="brand footer-brand" href="#top"><span class="brand-symbol"><span></span><span></span><span></span></span><span class="brand-name">PCS181 <i>/</i> COSMOLOGY</span></a>
+        <span>THE HUBBLE TENSION <b>·</b> INTERACTIVE PROJECT</span>
+        <a href="#top" class="back-top">BACK TO TOP ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <div class="presentation-controls" id="presentationControls" aria-label="Guided presentation controls">
+    <button id="previousSection" type="button" aria-label="Previous section">← <span>PREVIOUS</span></button>
+    <div class="presentation-progress"><span id="presentationStep">01 / 06</span><div><i id="presentationProgressFill"></i></div></div>
+    <button id="nextSection" type="button"><span>NEXT</span> →</button>
+  </div>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
